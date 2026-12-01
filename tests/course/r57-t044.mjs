@@ -35,6 +35,7 @@ try {
     Object.defineProperty(element, 'currentTime', { configurable: true, writable: true, value: 0 });
   });
   await page.addScriptTag({ content: script });
+  await page.addScriptTag({ content: script });
   const toggle = page.locator('.toggle');
   const skip = page.locator('[data-skip="25"]');
   const volume = page.locator('input[name="volume"]');
