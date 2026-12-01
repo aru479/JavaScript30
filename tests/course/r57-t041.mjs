@@ -13,7 +13,7 @@ const files = new Map([
   ['/29/style.css', css],
   ['/29/scripts-START.js', js]
 ]);
-let server, browser;
+let server, browser, context;
 const errors = [];
 try {
   server = createServer((req, res) => {
@@ -25,7 +25,7 @@ try {
   });
   await new Promise((ok, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', ok); });
   browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ viewport: { width: 1000, height: 700 } });
+  context = await browser.newContext({ viewport: { width: 1000, height: 700 } });
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.route('https://**/*', route => route.abort());
@@ -60,8 +60,8 @@ try {
   assert.equal(await page.title(), '0:59', 'document title tracks remaining time');
   assert.deepEqual(errors, [], 'no unexpected page errors');
   console.log(JSON.stringify({ task: 'R57-T041', result: 'PASS', focus, checks: 8 }, null, 2));
-  await context.close();
 } finally {
+  if (context) await context.close();
   if (browser) await browser.close();
   if (server) await new Promise(ok => server.close(ok));
 }

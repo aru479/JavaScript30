@@ -7,4 +7,4 @@
 - Automated check: node tests/course/r57-t041.mjs
 - Result: PASS (8 behavioral/layout assertions)
 - Runtime: Node.js v24.22.1; Playwright 1.65.1; Chromium headless.
-- Cleanup: browser context, browser and local HTTP server close in finally.
+- Verification note: assertions cover Tab traversal, visible focus, Space activation, Enter submission, countdown tick and title update. Cleanup closes context, browser and local HTTP server in finally.
